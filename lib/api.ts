@@ -1,4 +1,9 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "/api"
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/$/, "")
+if (typeof window !== "undefined") {
+  // show resolved API URL in browser console to help debug env issues
+  // remove in production if noisy
+  console.debug("Resolved API_URL:", API_URL)
+}
 
 export const api = {
   async createGame(duration = 15) {
